@@ -1,165 +1,122 @@
-Live Meeting Summarizer — Real-Time STT + Diarization + AI Summaries
+🚀 Live Meeting Summarizer
 
-A complete end-to-end system that converts live meetings into speaker-segmented transcripts and LLM-powered summaries with one click.
+Real-Time Speech-to-Text + Speaker Diarization + AI Summaries
+A full end-to-end system that converts live meetings into speaker-labeled transcripts and structured summaries automatically in real time.
 
-📌 Overview
+📌 Problem
 
-Modern meetings generate long, unorganized conversations that are difficult to review. Manual note-taking is unreliable, and existing tools either require the cloud, lack diarization, or fail to provide clean summaries.
+Meetings are unstructured and difficult to review. Important points get missed, and manual note-taking is unreliable.
 
-This project solves that problem by combining offline speech-to-text, speaker diarization, and AI summarization into a single streamlined pipeline—all wrapped inside a user-friendly Streamlit interface.
+Existing tools:
+1.Depend heavily on cloud APIs
+2.Struggle with accurate speaker separation
+3.Produce low-quality summaries
 
-The result:
-A real-time meeting assistant that listens, understands, separates speakers, and summarizes everything only when the meeting ends.
+💡 Solution
 
-🎯 Key Features
+This system provides a real-time meeting assistant that:
+1.Converts speech to text
+2.Identifies speakers
+3.Generates structured summaries after the meeting ends
 
-Real-Time Speech-to-Text (STT) using Whisper or Vosk
+🎯 Core Features
+1.Real-Time Speech-to-Text (Whisper / Vosk)
+2.Speaker Diarization (Pyannote.audio + Hugging Face)
+3.AI Summarization (LLaMA 3.1 / T5 / BART)
+4.Streamlit UI with live transcription
+5.Export to Markdown / PDF
+6.Email delivery via SMTP
+7.Local processing (offline support)
+8.Evaluation metrics: WER, DER, ROUGE
+9.Session logs stored in JSON / Parquet
 
-Speaker Diarization via Pyannote.audio + Hugging Face
+🏗 System Architecture
 
-Structured Summaries generated using transformer-based LLMs (Groq LLaMA 3.1 / T5 / BART)
-
-Clean Streamlit UI with live transcription panel
-
-One-click Export to Markdown / PDF
-
-Email Delivery of complete meeting summary
-
-Local Processing Support (no constant cloud dependency)
-
-Evaluation Metrics included: WER, DER, ROUGE
-
-Logged Meeting History saved in JSON/Parquet
-
-🏗 Architecture
-Start Recording
-      ↓
-Real-Time Audio Stream (PyAudio/SoundDevice)
-      ↓
-Speech-to-Text Engine (Whisper / Vosk)
-      ↓
-Audio Saved → Pyannote Speaker Diarization
-      ↓
+Microphone Input
+↓
+Real-Time Audio Stream (PyAudio / SoundDevice)
+↓
+Speech-to-Text (Whisper / Vosk)
+↓
+Audio Storage
+↓
+Speaker Diarization (Pyannote.audio)
+↓
 Speaker-Labeled Transcript
-      ↓
-LLM Summarization (Groq/HuggingFace Transformers)
-      ↓
-Streamlit UI: Transcript + Summary
-      ↓
-Export → PDF / MD or Send via Email
+↓
+LLM Summarization (LLaMA / T5 / BART)
+↓
+Streamlit UI (Transcript + Summary)
+↓
+Export (PDF / Markdown) + Email
 
 🧩 Tech Stack
-Area	Tools / Libraries
-Speech-to-Text	Whisper, Vosk, PyAudio, SoundDevice
-Diarization	Pyannote.audio, Torchaudio, Hugging Face
-Summarization	Groq LLaMA 3.1, T5, BART
-Frontend	Streamlit
-Backend	Python Threading, AsyncIO, Queue
-Evaluation	jiwer (WER), ROUGE Score, BLEU
-Export	JSON, Markdown, PDF, smtplib
-🧱 Project Milestones
-Milestone 1 — Real-Time STT System
 
-Developed threaded microphone audio capture
+1.Speech-to-Text: Whisper, Vosk
+2.Audio Streaming: PyAudio, SoundDevice
+3.Diarization: Pyannote.audio, Torchaudio
+4.LLM Models: Groq (LLaMA 3.1), T5, BART
+5.Frontend: Streamlit
+6.Backend: Python (Threading, AsyncIO, Queue)
+7.Evaluation: jiwer (WER), ROUGE, BLEU
+8.Export: JSON, Markdown, PDF
+9.Email: smtplib
 
-Integrated STT using Whisper/Vosk
+🧱 Development Milestones
+Milestone 1 — Real-Time STT
+1.Threaded microphone capture
+2.Whisper/Vosk integration
+3.WER < 15%
 
-Benchmarked accuracy using AMI Corpus
-
-Achieved WER < 15%
-
-Milestone 2 — Speaker Diarization + Summarization
-
-Implemented Pyannote.audio diarization with DER < 20%
-
-Merged diarization tags with STT output
-
-Built summarization prompts and integrated LLaMA/T5/BART
-
-Achieved ROUGE > 0.4 on summary quality
+Milestone 2 — Diarization + Summarization
+1.Speaker diarization implemented
+2.Transcript + speaker merging
+3.LLM summarization pipeline
+4.DER < 20%, ROUGE > 0.4
 
 Milestone 3 — UI Integration
+1.Full pipeline integration
+2.Live transcription display
+3.Async processing to prevent blocking
+4.Export and email features
 
-Combined STT → Diarization → Summarization into one clean pipeline
+Milestone 4 — Optimization
+1.Logging system
+2.PDF/Markdown export
+3.Fully documented
+📊 Performance
+1.WER < 15% (transcription accuracy)
+2.DER < 20% (speaker separation)
+3.ROUGE > 0.4 (summary quality)
 
-Streamlit UI shows live transcription and final summary after stop
-
-Prevented race conditions using queues and asynchronous processing
-
-Added export and email delivery modules
-
-Milestone 4 — Testing, Optimization, Documentation
-
-Added Markdown and PDF export
-
-Implemented email sharing using SMTP
-
-Structured logs saved for each session
-
-Project fully documented and demonstration-ready
-
-📊 Results
-
-Accurate real-time STT across multi-speaker scenarios
-
-Speaker turns correctly separated (DER < 20%)
-
-High-quality structured summaries (ROUGE > 0.4)
-
-Smooth UI experience with no blocking
-(Dashboard screenshot can be added here)
-
-🚀 Future Scope
-
-Multilingual STT and summarization
-
-Real-time integration with Zoom / Google Meet / MS Teams
-
-Advanced analytics:
-
-Action item extraction
-
-Decision tracking
-
-Sentiment evaluation
-
-Cloud deployment with GPU inference (Docker/Kubernetes)
-
-Mobile app version with background listening
-
-Vector embeddings for search across past meetings
-
-📎 Project Structure (Sample)
-│── app/
-│   ├── main.py
-│   ├── components/
-│   ├── utils/
-│   ├── models/
-│── data/
-│── exports/
-│── logs/
-│── requirements.txt
-│── README.md
-
-🛠 Setup Instructions
-
-Clone the repo:
-
-git clone <repo-url>
-cd live-meeting-summarizer
-
-
-Install dependencies:
-
-pip install -r requirements.txt
-
-
-Run Streamlit app:
-
-streamlit run app/main.py
+🚀 Future Improvements
+1.Multilingual support
+2.Integration with Zoom / Google Meet / Teams
+3.Action item extraction
+4.Sentiment analysis
+5.Vector search for past meetings
+6.Docker + GPU deployment
+7.Mobile version
+📂 Project Structure
+app/
+├── main.py
+├── components/
+├── utils/
+├── models/
+data/
+exports/
+logs/
+requirements.txt
+README.md
+⚙️ Setup
+1.Clone the repository
+2.git clone <repo-url>
+3.cd live-meeting-summarizer
+4.Install dependencies
+5.pip install -r requirements.txt
+6.Run the app
+7.streamlit run app/main.py
 
 📌 Conclusion
-
-This project delivers a complete, production-ready system for transforming any meeting into a clean, structured, speaker-aware summary. The pipeline achieves strong benchmarks (WER < 15%, DER < 20%, ROUGE > 0.4) and provides a polished Streamlit UI with export and email features.
-
-It reduces the cognitive load of meetings, automates note-taking, and helps teams focus on decisions rather than documentation.
+This system automates meeting transcription, speaker identification, and summarization in a single pipeline.
+It reduces manual effort, improves clarity, and converts conversations into structured, actionable outputs.
